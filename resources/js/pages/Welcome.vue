@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { dashboard, login, register } from '@/routes';
+import { dashboard, login, register,nightshift } from '@/routes';
 
 withDefaults(
     defineProps<{
@@ -150,13 +150,12 @@ const dashboardUrl = computed(() =>
                     </ul>
                     <ul class="flex gap-3 text-sm leading-normal">
                         <li>
-                            <a
-                                href="https://cloud.laravel.com"
-                                target="_blank"
+                            <Link
+                                :href="nightshift()"
                                 class="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
                             >
-                                Deploy now
-                            </a>
+                                Night Shift
+                </Link>
                         </li>
                     </ul>
                 </div>
